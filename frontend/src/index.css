@@ -1,0 +1,394 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ─── 設計系統 CSS 變數 ─────────────────────────────── */
+:root {
+  /* 主色票 */
+  --color-bg: #0a0d1a;
+  --color-bg-2: #111428;
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --color-surface-hover: rgba(255, 255, 255, 0.10);
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-primary: #7c6bff;
+  --color-primary-light: #a99bff;
+  --color-primary-glow: rgba(124, 107, 255, 0.35);
+  --color-accent: #ff6b9d;
+  --color-accent-glow: rgba(255, 107, 157, 0.35);
+  --color-gold: #ffcb6b;
+  --color-success: #4ecdc4;
+  --color-text: #f0f0f0; /* 米白色 Off-white */
+  --color-text-muted: rgba(240, 240, 240, 0.5);
+  
+  /* KRA 維度光暈顏色 */
+  --glow-leading: rgba(255, 191, 0, 0.6); /* 琥珀色 */
+  --glow-developing: rgba(80, 200, 120, 0.6); /* 翡翠綠 */
+  --glow-tasks: rgba(0, 71, 171, 0.6); /* 深藍色 */
+  /* 間距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  /* 圓角 */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  /* 字型 */
+  --font-body: 'Outfit', 'Noto Sans TC', sans-serif;
+  /* 陰影 */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow-primary: 0 0 40px var(--color-primary-glow);
+  --shadow-glow-accent: 0 0 40px var(--color-accent-glow);
+  /* 動畫 */
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── 全域重設 ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── 佈局與星空背景 ─────────────────────────────────── */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+}
+
+/* 動態星空動畫 */
+.stars-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: twinkle var(--duration, 3s) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 星雲效果 */
+.nebula {
+  position: absolute;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(124, 107, 255, 0.05), transparent 70%);
+  animation: drift 20s infinite alternate ease-in-out;
+}
+
+@keyframes drift {
+  from { transform: translate(-5%, -5%); }
+  to { transform: translate(5%, 5%); }
+}
+
+/* ─── Glassmorphism 卡片 ────────────────────────────── */
+.glass-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  position: relative; z-index: 1;
+}
+
+/* ─── 按鈕 ──────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 28px;
+  border: none; border-radius: var(--radius-full);
+  font-family: var(--font-body); font-size: 1rem; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), filter var(--transition-base);
+  position: relative; overflow: hidden;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), #5b4fcf);
+  color: white;
+  box-shadow: 0 4px 24px var(--color-primary-glow);
+}
+.btn-primary:hover { filter: brightness(1.15); box-shadow: 0 8px 32px var(--color-primary-glow); }
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--color-accent), #c9476b);
+  color: white;
+  box-shadow: 0 4px 24px var(--color-accent-glow);
+}
+.btn-accent:hover { filter: brightness(1.15); }
+
+.btn-ghost {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+.btn-ghost:hover { background: var(--color-surface-hover); color: var(--color-text); }
+
+.btn-lg { padding: 18px 40px; font-size: 1.1rem; }
+.btn-sm { padding: 10px 20px; font-size: 0.875rem; }
+.btn-icon { width: 52px; height: 52px; padding: 0; border-radius: 50%; font-size: 1.4rem; }
+
+/* ─── 表單元素 ─────────────────────────────────────── */
+.form-group { display: flex; flex-direction: column; gap: var(--spacing-sm); width: 100%; }
+.form-label { font-size: 0.875rem; font-weight: 500; color: var(--color-text-muted); }
+
+.form-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  color: var(--color-text);
+  font-family: var(--font-body); font-size: 1rem;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  width: 100%;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(124,107,255,0.2);
+}
+.form-input::placeholder { color: var(--color-text-muted); }
+
+textarea.form-input { resize: vertical; min-height: 100px; }
+
+/* ─── 徽章 ─────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem; font-weight: 600;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+.badge-primary { background: rgba(124,107,255,0.2); border-color: var(--color-primary); color: var(--color-primary-light); }
+.badge-accent  { background: rgba(255,107,157,0.2); border-color: var(--color-accent); color: var(--color-accent); }
+.badge-gold    { background: rgba(255,203,107,0.2); border-color: var(--color-gold); color: var(--color-gold); }
+
+/* ─── ★ 星星評分 ────────────────────────────────────── */
+.star-rating { display: flex; gap: var(--spacing-sm); justify-content: center; }
+.star-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 2.2rem; color: rgba(255,255,255,0.2);
+  transition: color var(--transition-base), transform var(--transition-base);
+  padding: 4px;
+}
+.star-btn.active, .star-btn:hover { color: var(--color-gold); transform: scale(1.2); }
+
+/* ─── 翻牌動畫與 KRA 光暈 ──────────────────────────────── */
+.card-scene {
+  perspective: 1200px;
+  width: 320px; max-width: 90vw;
+  height: 440px;
+  cursor: pointer;
+  z-index: 10;
+}
+.card-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card-inner.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-xl);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: var(--spacing-xl);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 反蓋面（星空牌背） */
+.card-back {
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  box-shadow: 0 0 30px rgba(124, 107, 255, 0.2);
+}
+
+/* 正面（心法內容） */
+.card-front {
+  background: rgba(15, 15, 30, 0.85);
+  backdrop-filter: blur(15px);
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+/* KRA 特殊光暈類別 */
+.glow-leading { box-shadow: 0 0 40px var(--glow-leading); border-color: var(--glow-leading); }
+.glow-developing { box-shadow: 0 0 40px var(--glow-developing); border-color: var(--glow-developing); }
+.glow-tasks { box-shadow: 0 0 40px var(--glow-tasks); border-color: var(--glow-tasks); }
+
+/* ─── 滑動動畫 ─────────────────────────────────────── */
+@keyframes swipe-right {
+  to { transform: translateX(120%) rotate(15deg); opacity: 0; }
+}
+@keyframes swipe-left {
+  to { transform: translateX(-120%) rotate(-15deg); opacity: 0; }
+}
+.swipe-right { animation: swipe-right 0.45s ease-in forwards; }
+.swipe-left  { animation: swipe-left  0.45s ease-in forwards; }
+
+/* ─── 底部導覽列 ────────────────────────────────────── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(10, 13, 26, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--color-border);
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: none; cursor: pointer;
+  color: var(--color-text-muted);
+  font-family: var(--font-body); font-size: 0.7rem; font-weight: 500;
+  padding: 4px 18px;
+  border-radius: var(--radius-md);
+  transition: color var(--transition-base), background var(--transition-base);
+}
+.nav-item .nav-icon { font-size: 1.5rem; line-height: 1; }
+.nav-item.active { color: var(--color-primary); }
+.nav-item.active .nav-icon { filter: drop-shadow(0 0 6px var(--color-primary)); }
+
+/* ─── 進入動畫 ─────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.5s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* ─── 進度條 / 分隔線 ─────────────────────────────── */
+.divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+  margin: var(--spacing-lg) 0;
+}
+
+/* ─── 捲動區塊 ────────────────────────────────────── */
+.scrollable {
+  overflow-y: auto;
+  padding-bottom: 80px; /* 底部導覽列高度 */
+}
+.scrollable::-webkit-scrollbar { width: 4px; }
+.scrollable::-webkit-scrollbar-track { background: transparent; }
+.scrollable::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+
+/* ─── 通知 toast ────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: rgba(30, 30, 60, 0.95);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 12px 24px;
+  font-size: 0.9rem; font-weight: 500;
+  animation: fade-up 0.3s ease, fade-out 0.3s ease 2.5s both;
+  z-index: 200; white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+@keyframes fade-out {
+  to { opacity: 0; transform: translateX(-50%) translateY(8px); }
+}
+
+/* ─── 星體進度條 ─────────────────────────────────────── */
+.score-slider {
+  width: 100%; appearance: none;
+  height: 4px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none; cursor: pointer;
+  position: relative;
+}
+.score-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffd700, #ff8c00); /* 小行星視覺 */
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+  cursor: pointer;
+  transition: transform 0.2s;
+  border: 2px solid white;
+}
+.score-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* ─── 月報統計卡 ─────────────────────────────────── */
+.stat-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  flex: 1;
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.stat-number {
+  font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.75rem; color: var(--color-text-muted); font-weight: 500; }
+
+/* ─── 角色選擇卡 ─────────────────────────────────── */
+.role-card {
+  display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: border-color var(--transition-base), background var(--transition-base), transform var(--transition-slow), box-shadow var(--transition-base);
+  min-width: 140px; flex: 1;
+}
+.role-card:hover {
+  border-color: var(--color-primary);
+  background: rgba(124,107,255,0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px var(--color-primary-glow);
+}
+.role-card.selected {
+  border-color: var(--color-primary);
+  background: rgba(124,107,255,0.15);
+  box-shadow: 0 0 0 3px rgba(124,107,255,0.3);
+}
+.role-icon { font-size: 2.5rem; }
+.role-label { font-size: 1rem; font-weight: 700; }
