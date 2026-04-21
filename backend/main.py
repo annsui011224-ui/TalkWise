@@ -4,11 +4,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from database import engine
 import models
 from seed import init_db
+import os
 from routers import auth, cards, sessions, reports
 
-# 初始化資料庫與種子資料
-models.Base.metadata.create_all(bind=engine)
-init_db()
+# 嘗試初始化資料庫與種子資料
+try:
+    models.Base.metadata.create_all(bind=engine)
+    init_db()
+except Exception as e:
+    print(f"資料庫初始化跳過或發生錯誤: {e}")
 
 app = FastAPI(
     title="TalkWise API",
@@ -16,10 +20,12 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# CORS 設定（開發時允許 localhost:5173 前端）
+# CORS 設定：生產環境需允許前端 Vercel 網址
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
